@@ -83,7 +83,7 @@ export function Footer() {
             <div className="flex justify-center lg:col-span-5 lg:justify-end">
               <div className="relative w-64 overflow-hidden rounded-2xl border border-white/[0.1] bg-[#09090B] shadow-2xl sm:w-72">
                 <img
-                  src="/images/manoj-studio.jpg"
+                  src={`${import.meta.env.BASE_URL}images/manoj-studio.jpg`}
                   alt="Manoj S M — Studio Portrait"
                   className="aspect-[4/5] w-full object-cover object-top"
                 />

@@ -100,7 +100,7 @@ export function Hero() {
           <div className="mx-auto mt-8 flex max-w-md items-center gap-4 rounded-2xl border border-white/[0.08] bg-white/[0.03] p-2.5 pr-5 text-left backdrop-blur-md">
             <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-xl border border-white/[0.1] bg-[#09090B]">
               <img
-                src="/images/manoj-founder.jpg"
+                src={`${import.meta.env.BASE_URL}images/manoj-founder.jpg`}
                 alt="Manoj S M — Web Designer & Developer"
                 className="h-full w-full object-cover object-top"
               />

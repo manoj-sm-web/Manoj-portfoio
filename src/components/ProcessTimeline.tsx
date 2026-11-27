@@ -28,7 +28,7 @@ export function ProcessTimeline() {
           <div className="glass-card flex items-center gap-4 rounded-2xl p-3 pr-5 lg:max-w-sm">
             <div className="relative h-24 w-20 shrink-0 overflow-hidden rounded-xl border border-white/[0.1] bg-[#09090B]">
               <img
-                src="/images/manoj-editorial.jpg"
+                src={`${import.meta.env.BASE_URL}images/manoj-editorial.jpg`}
                 alt="Manoj S M — 7-Day Sprint Lead"
                 className="h-full w-full object-cover object-top"
               />
