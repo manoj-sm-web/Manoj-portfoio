@@ -13,6 +13,7 @@ import { PricingSection } from './components/PricingSection';
 import { FaqSection } from './components/FaqSection';
 import { ContactExperience } from './components/ContactExperience';
 import { DemoPreviewModal } from './components/DemoPreviewModal';
+import { StudioCompanion } from './components/StudioCompanion';
 import type { ProjectCaseStudy } from './data/portfolioData';
 
 export function App() {
@@ -39,6 +40,7 @@ export function App() {
           project={selectedProject}
           onClose={() => setSelectedProject(null)}
         />
+        <StudioCompanion />
       </div>
     </MotionConfig>
   );

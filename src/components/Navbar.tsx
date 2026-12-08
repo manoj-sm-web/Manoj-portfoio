@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowUpRight, Menu, X } from 'lucide-react';
-import { FIVERR_URL } from '../data/portfolioData';
+import { CONTACT_INFO } from '../data/portfolioData';
 
 const navLinks = [
   { id: 'spotlight', label: 'Spotlight', href: '#spotlight' },
@@ -108,7 +108,7 @@ export function Navbar() {
             </a>
 
             <a
-              href={FIVERR_URL}
+              href={CONTACT_INFO.whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 rounded-full bg-[#121211] px-4 py-2 text-xs font-semibold text-white transition-all hover:bg-[#2A2927] active:scale-[0.98]"
@@ -163,7 +163,7 @@ export function Navbar() {
                   </a>
                 ))}
                 <a
-                  href={FIVERR_URL}
+                  href={CONTACT_INFO.whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => setMobileOpen(false)}

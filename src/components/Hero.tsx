@@ -1,7 +1,7 @@
 import { useRef } from 'react';
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
-import { ArrowDown, ArrowRight, ArrowUpRight, MessageCircle, Sparkles } from 'lucide-react';
-import { CONTACT_INFO, FIVERR_URL } from '../data/portfolioData';
+import { ArrowDown, ArrowRight, Mail, MessageCircle, Sparkles } from 'lucide-react';
+import { CONTACT_INFO } from '../data/portfolioData';
 import { MagneticWrapper } from './MagneticWrapper';
 
 export function Hero() {
@@ -73,24 +73,22 @@ export function Hero() {
 
               <MagneticWrapper>
                 <a
-                  href={FIVERR_URL}
+                  href={CONTACT_INFO.whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full border border-black/[0.12] bg-white px-7 py-4 text-sm font-semibold text-[#121211] transition-all hover:border-[#8C6D46]/50 hover:bg-[#F3EFE6] active:scale-[0.98]"
+                  className="inline-flex items-center gap-2 rounded-full border border-[#1E5E44]/25 bg-[#1E5E44]/[0.06] px-7 py-4 text-sm font-semibold text-[#1E5E44] transition-all hover:bg-[#1E5E44]/12 active:scale-[0.98]"
                 >
-                  <span>Order on Fiverr</span>
-                  <ArrowUpRight className="h-4 w-4 text-[#8C6D46]" />
+                  <MessageCircle className="h-4 w-4" />
+                  <span>WhatsApp: {CONTACT_INFO.whatsapp}</span>
                 </a>
               </MagneticWrapper>
 
               <a
-                href={CONTACT_INFO.whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full border border-[#1E5E44]/25 bg-[#1E5E44]/[0.06] px-5 py-4 text-sm font-semibold text-[#1E5E44] transition-colors hover:bg-[#1E5E44]/12"
+                href={`mailto:${CONTACT_INFO.email}`}
+                className="inline-flex items-center gap-2 rounded-full border border-black/[0.12] bg-white px-5 py-4 text-sm font-semibold text-[#121211] transition-colors hover:border-[#8C6D46]/50 hover:bg-[#F3EFE6]"
               >
-                <MessageCircle className="h-4 w-4" />
-                <span>WhatsApp</span>
+                <Mail className="h-4 w-4 text-[#8C6D46]" />
+                <span>Email</span>
               </a>
             </div>
 

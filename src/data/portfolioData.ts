@@ -82,8 +82,6 @@ export interface FaqItem {
   answer: string;
 }
 
-export const FIVERR_URL = 'https://www.fiverr.com/yourusername';
-
 export const CONTACT_INFO = {
   name: 'Manoj S M',
   role: 'Web Designer & Full-Stack Developer',
@@ -117,7 +115,7 @@ export const metrics: MetricItem[] = [
     id: 'pricing',
     value: 'Zero',
     label: 'Agency Bloat or Hidden Retainers',
-    detail: 'Clean code ownership and transparent Fiverr milestone pricing.',
+    detail: 'Clean code ownership and transparent fixed-scope milestone pricing.',
   },
 ];
 
@@ -430,7 +428,7 @@ export const pricingTiers: PricingTier[] = [
       'Google Maps embed & basic SEO',
       '98+ Lighthouse speed optimization',
     ],
-    ctaText: 'Order Starter on Fiverr',
+    ctaText: 'Book Starter on WhatsApp',
   },
   {
     id: 'business',
@@ -447,7 +445,7 @@ export const pricingTiers: PricingTier[] = [
       'Custom motion & mobile QA testing',
       'Full source code & domain handover',
     ],
-    ctaText: 'Book 7-Day Build on Fiverr',
+    ctaText: 'Book 7-Day Build on WhatsApp',
   },
   {
     id: 'complete',
@@ -462,7 +460,7 @@ export const pricingTiers: PricingTier[] = [
       'Multi-branch store locator & schema SEO',
       'Priority 1-on-1 support & launch training',
     ],
-    ctaText: 'Order Complete on Fiverr',
+    ctaText: 'Book Complete Build on WhatsApp',
   },
 ];
 
@@ -478,9 +476,9 @@ export const faqs: FaqItem[] = [
       'Just your logo (if you have one), basic business details (services, address, WhatsApp/phone number), and any existing photos or product lists. If you need copywriting polished or structured, I handle that during Days 1–2.',
   },
   {
-    question: 'How does ordering and payment work via Fiverr?',
+    question: 'How do we start a project and handle milestones?',
     answer:
-      'All projects are booked securely through my Fiverr profile using protected milestones. Your payment is held safely by Fiverr until your website is delivered, tested, and approved by you.',
+      'Message me directly on WhatsApp (6360550871) or email (manojsmalavalli@gmail.com). We lock in your scope and 7-day timeline on Day 1, and you review daily progress milestones before final domain launch.',
   },
   {
     question: 'Will my website work smoothly on mobile phones and load fast?',

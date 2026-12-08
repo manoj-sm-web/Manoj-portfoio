@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 import { ArrowUpRight, Check, Sparkles } from 'lucide-react';
-import { FIVERR_URL, pricingTiers } from '../data/portfolioData';
+import { CONTACT_INFO, pricingTiers } from '../data/portfolioData';
 
 export function PricingSection() {
   return (
@@ -20,8 +20,8 @@ export function PricingSection() {
             Fixed-scope packages. Zero retainers.
           </h2>
           <p className="mt-3 text-base text-[#3A3936]">
-            Choose the tier that fits your business stage. Every order is protected by
-            Fiverr milestone escrow.
+            Choose the tier that fits your business stage. Book directly on WhatsApp or
+            email with clear daily milestones.
           </p>
         </motion.div>
 
@@ -87,7 +87,7 @@ export function PricingSection() {
 
               <div className="mt-8 pt-2">
                 <a
-                  href={FIVERR_URL}
+                  href={CONTACT_INFO.whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className={`inline-flex w-full items-center justify-center gap-2 rounded-full px-5 py-3.5 text-sm font-semibold transition-all active:scale-[0.98] ${

@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 import { ArrowUpRight, Clock, Mail, MessageCircle, ShieldCheck } from 'lucide-react';
-import { CONTACT_INFO, FIVERR_URL } from '../data/portfolioData';
+import { CONTACT_INFO } from '../data/portfolioData';
 import { MagneticWrapper } from './MagneticWrapper';
 
 export function ContactExperience() {
@@ -20,7 +20,7 @@ export function ContactExperience() {
               <div className="inline-flex items-center gap-2 rounded-full border border-[#1E5E44]/20 bg-[#1E5E44]/[0.06] px-3.5 py-1">
                 <ShieldCheck className="h-3.5 w-3.5 text-[#1E5E44]" />
                 <span className="font-mono text-[11px] font-medium text-[#1E5E44]">
-                  FIVERR MILESTONE PROTECTED
+                  DIRECT 1-ON-1 • ZERO AGENCY BLOAT
                 </span>
               </div>
 
@@ -30,32 +30,31 @@ export function ContactExperience() {
               </h2>
 
               <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-[#3A3936] lg:mx-0">
-                View my packages, verified reviews, and secure milestone ordering directly
-                through my Fiverr profile—or reach me directly on WhatsApp or email.
+                Message me directly on WhatsApp or email to lock in your 7-day build
+                sprint—no middlemen, no retainers, and full code ownership at launch.
               </p>
 
               <div className="mt-8 flex flex-wrap justify-center gap-3 lg:justify-start">
                 <MagneticWrapper>
                   <a
-                    href={FIVERR_URL}
+                    href={CONTACT_INFO.whatsappUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="group inline-flex items-center gap-2 rounded-full bg-[#121211] px-7 py-4 text-sm font-semibold text-white shadow-[0_12px_25px_-10px_rgba(18,18,17,0.45)] transition-all hover:bg-[#2A2927] active:scale-[0.98]"
                   >
-                    <span>Hire Me on Fiverr</span>
+                    <MessageCircle className="h-4 w-4 text-emerald-300" />
+                    <span>WhatsApp: {CONTACT_INFO.whatsapp}</span>
                     <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   </a>
                 </MagneticWrapper>
 
                 <MagneticWrapper>
                   <a
-                    href={CONTACT_INFO.whatsappUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-full border border-[#1E5E44]/25 bg-[#1E5E44]/[0.06] px-6 py-4 text-sm font-semibold text-[#1E5E44] transition-all hover:bg-[#1E5E44]/12 active:scale-[0.98]"
+                    href={`mailto:${CONTACT_INFO.email}`}
+                    className="inline-flex items-center gap-2 rounded-full border border-black/[0.12] bg-white px-6 py-4 text-sm font-semibold text-[#121211] transition-all hover:border-[#8C6D46]/50 hover:bg-[#F3EFE6] active:scale-[0.98]"
                   >
-                    <MessageCircle className="h-4 w-4" />
-                    <span>WhatsApp: {CONTACT_INFO.whatsapp}</span>
+                    <Mail className="h-4 w-4 text-[#8C6D46]" />
+                    <span>Email Manoj</span>
                   </a>
                 </MagneticWrapper>
               </div>

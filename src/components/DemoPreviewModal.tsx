@@ -12,7 +12,7 @@ import {
   CheckCircle2,
   CalendarCheck,
 } from 'lucide-react';
-import { FIVERR_URL, type ProjectCaseStudy } from '../data/portfolioData';
+import { CONTACT_INFO, type ProjectCaseStudy } from '../data/portfolioData';
 
 interface DemoPreviewModalProps {
   project: ProjectCaseStudy | null;
@@ -264,7 +264,7 @@ export function DemoPreviewModal({ project, onClose }: DemoPreviewModalProps) {
                 <strong className="text-[#121211]">Outcome:</strong> {project.outcomeMetric}
               </p>
               <a
-                href={FIVERR_URL}
+                href={CONTACT_INFO.whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 rounded-full bg-[#121211] px-5 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#2A2927]"
