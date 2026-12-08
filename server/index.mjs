@@ -10,7 +10,7 @@ dotenv.config({ path: path.resolve(__dirname, '..', '.env.local') });
 
 const app = express();
 const PORT = Number(process.env.PORT) || 8787;
-const MODEL = process.env.GEMINI_MODEL || 'gemini-2.5-flash';
+const MODEL = process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite';
 const REQUEST_TIMEOUT_MS = 30000;
 const MAX_MESSAGES = 16;
 const MAX_CHAR_PER_MESSAGE = 2000;
