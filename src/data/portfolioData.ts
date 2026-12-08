@@ -12,10 +12,14 @@ export interface ProjectCaseStudy {
   niche: string;
   tagline: string;
   description: string;
+  rationale: string;
+  challenge: string;
+  solution: string;
+  technologies: string[];
   url: string;
   speedScore: number;
   deliveryDays: number;
-  accentColor: 'indigo' | 'emerald' | 'amber' | 'sky';
+  accentColor: 'bronze' | 'indigo' | 'sage' | 'charcoal';
   tags: string[];
   features: string[];
   outcomeMetric: string;
@@ -47,6 +51,21 @@ export interface ProcessStep {
   deliverables: string[];
 }
 
+export interface CapabilityItem {
+  id: string;
+  number: string;
+  title: string;
+  summary: string;
+  deliverables: string[];
+  stack: string[];
+}
+
+export interface PhilosophyPillar {
+  number: string;
+  title: string;
+  body: string;
+}
+
 export interface PricingTier {
   id: string;
   name: string;
@@ -67,10 +86,12 @@ export const FIVERR_URL = 'https://www.fiverr.com/yourusername';
 
 export const CONTACT_INFO = {
   name: 'Manoj S M',
+  role: 'Web Designer & Full-Stack Developer',
   whatsapp: '6360550871',
   whatsappUrl: 'https://wa.me/916360550871',
   email: 'manojsmalavalli@gmail.com',
   availability: 'Mon–Sat: After 9:00 PM • Sun: Full-Time',
+  githubUrl: 'https://github.com/manoj-sm-web',
 };
 
 export const metrics: MetricItem[] = [
@@ -100,6 +121,63 @@ export const metrics: MetricItem[] = [
   },
 ];
 
+export const philosophyPillars: PhilosophyPillar[] = [
+  {
+    number: '01',
+    title: 'Editorial Clarity Over Visual Noise',
+    body: 'Every business deserves a digital presence that commands immediate trust. Instead of cluttered templates, I structure typography, negative space, and visual hierarchy so buyers understand your value in three seconds.',
+  },
+  {
+    number: '02',
+    title: 'Engineered for Mobile Speed & Local Intent',
+    body: 'Over 75% of showroom, clinic, and retail visitors arrive on mobile from Google Maps or social links. Every layout is built mobile-first with 98–100 Lighthouse speed and one-tap WhatsApp or booking actions.',
+  },
+  {
+    number: '03',
+    title: 'Seven-Day Precision, Zero Agency Bloat',
+    body: 'You work directly 1-on-1 with the designer and developer—no account managers, no multi-month retainers, and no hidden fees. Just focused daily execution and full code ownership at launch.',
+  },
+];
+
+export const capabilities: CapabilityItem[] = [
+  {
+    id: 'strategy',
+    number: '01',
+    title: 'Positioning & Conversion Architecture',
+    summary:
+      'Structuring your offer, buyer objections, and page flow before a single line of production code is written.',
+    deliverables: ['Brand Positioning', 'Page Wireframes', 'Conversion Copywriting', 'Offer Hierarchy'],
+    stack: ['Editorial Grid', 'UX Strategy', 'Mobile-First Flows'],
+  },
+  {
+    id: 'design',
+    number: '02',
+    title: 'Luxury UI & Interactive Engineering',
+    summary:
+      'Bespoke responsive interfaces with refined typography, tactile micro-interactions, and clean component architecture.',
+    deliverables: ['Custom Responsive UI', 'Product & Service Catalogs', 'Interactive Modals', 'Motion Choreography'],
+    stack: ['React', 'TypeScript', 'Tailwind CSS', 'Framer Motion'],
+  },
+  {
+    id: 'conversion-ops',
+    number: '03',
+    title: 'Local Lead Capture & Booking Systems',
+    summary:
+      'Frictionless inquiry paths tailored for showrooms, clinics, and service brands that convert visitors into booked calls.',
+    deliverables: ['WhatsApp Concierge Links', 'Appointment Booking UI', 'Google Maps Integration', 'Click-to-Call Flows'],
+    stack: ['WhatsApp API Links', 'Maps Embeds', 'Schema Markup'],
+  },
+  {
+    id: 'launch',
+    number: '04',
+    title: 'Performance Tuning, SEO & Launch',
+    summary:
+      'Rigorous cross-device QA, Lighthouse speed optimization, domain SSL connection, and Search Console indexing.',
+    deliverables: ['98–100 Speed Tuning', 'On-Page SEO & Sitemap', 'Custom Domain & SSL', 'Full Source Handover'],
+    stack: ['Vite', 'GitHub Pages', 'Search Console', 'Lighthouse QA'],
+  },
+];
+
 export const projects: ProjectCaseStudy[] = [
   {
     id: 'aurum-craft',
@@ -109,10 +187,15 @@ export const projects: ProjectCaseStudy[] = [
     tagline: 'Bespoke jewelry catalog with private appointment booking & WhatsApp concierge.',
     description:
       'Designed for a flagship heritage jeweller needing an editorial digital showroom that converts high-intent bridal families into booked in-store consultations.',
+    rationale:
+      'Bridal buyers rarely purchase high-ticket 22K gold online—they research collections on mobile and book private showroom visits. The interface pairs warm editorial restraint with instant SKU-aware WhatsApp inquiries.',
+    challenge: 'Bridging heritage craftsmanship with effortless mobile catalog browsing.',
+    solution: 'Filterable Bridal Polki & Solitaire collections paired with a one-tap private viewing scheduler.',
+    technologies: ['React', 'TypeScript', 'Tailwind CSS', 'WhatsApp Concierge'],
     url: 'aurumandcraft.com',
     speedScore: 99,
     deliveryDays: 7,
-    accentColor: 'amber',
+    accentColor: 'bronze',
     tags: ['Luxury Retail', 'Catalog', 'WhatsApp Concierge'],
     features: [
       '22K Gold & Bridal Collection Filter',
@@ -156,6 +239,11 @@ export const projects: ProjectCaseStudy[] = [
     tagline: 'Frame collection filter, store locator & instant eye-test booking.',
     description:
       'A crisp, conversion-focused storefront for an independent optical studio, pairing a fast frame discovery filter with 60-second optometrist slot booking.',
+    rationale:
+      'Optical shoppers compare frame materials before visiting a clinic. Clean material tabs and transparent pricing build trust before the patient books an eye exam.',
+    challenge: 'Turning casual eyewear browsers into confirmed in-clinic eye-test appointments.',
+    solution: 'Sub-second Titanium vs. Acetate collection filtering with a 60-second booking CTA.',
+    technologies: ['React', 'Tailwind CSS', 'Framer Motion', 'Maps Locator'],
     url: 'veloceoptical.io',
     speedScore: 100,
     deliveryDays: 6,
@@ -203,10 +291,15 @@ export const projects: ProjectCaseStudy[] = [
     tagline: 'Architectural stone, tile & modular kitchen showcase built for builders & homeowners.',
     description:
       'Built to position a regional stone & surface supplier as an architectural partner—featuring high-res slab galleries, finish specs, and instant contractor quote requests.',
+    rationale:
+      'Architects and homeowners need technical slab thickness, finish specs, and yard availability at a glance without digging through PDFs.',
+    challenge: 'Serving both B2B builders and residential homeowners in one unified showcase.',
+    solution: 'Dual-track Natural Stone & Modular Kitchen specification cards with instant sample requests.',
+    technologies: ['TypeScript', 'React', 'Tailwind CSS', 'SEO Architecture'],
     url: 'apexsurfaces.co',
     speedScore: 98,
     deliveryDays: 7,
-    accentColor: 'emerald',
+    accentColor: 'sage',
     tags: ['Architecture', 'B2B & Homeowners', 'Quote Engine'],
     features: [
       'Filterable Marble, Quartz & Porcelain Slabs',
@@ -250,10 +343,15 @@ export const projects: ProjectCaseStudy[] = [
     tagline: 'High-trust medical clinic website with doctor profiles, treatment guides & one-tap directions.',
     description:
       'Engineered to reduce patient anxiety and boost appointment confirmations with clear specialist credentials, transparent treatment timelines, and mobile-first directions.',
+    rationale:
+      'Patients choose clinics based on specialist credibility and ease of reaching reception. Calm typography and clear doctor credentials establish immediate clinical trust.',
+    challenge: 'Lowering patient friction for same-week appointments on mobile devices.',
+    solution: 'Structured Treatments & Specialists tabs with one-tap Google Maps directions and reception booking.',
+    technologies: ['React', 'Tailwind CSS', 'Google Maps', 'Mobile-First QA'],
     url: 'luminaclinic.org',
     speedScore: 100,
     deliveryDays: 7,
-    accentColor: 'sky',
+    accentColor: 'charcoal',
     tags: ['Healthcare', 'Doctor Profiles', 'One-Tap Maps'],
     features: [
       'Verified Specialist Profiles & Credentials',
