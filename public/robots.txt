@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://manoj-sm-web.github.io/Manoj-portfoio/sitemap.xml
