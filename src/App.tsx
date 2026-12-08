@@ -40,7 +40,7 @@ export function App() {
           project={selectedProject}
           onClose={() => setSelectedProject(null)}
         />
-        <StudioCompanion />
+        <StudioCompanion activeProject={selectedProject} />
       </div>
     </MotionConfig>
   );
