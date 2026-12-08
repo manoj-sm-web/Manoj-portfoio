@@ -4,14 +4,13 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import express from 'express';
 import cors from 'cors';
-import OpenAI from 'openai';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 dotenv.config({ path: path.resolve(__dirname, '..', '.env.local') });
 
 const app = express();
 const PORT = Number(process.env.PORT) || 8787;
-const MODEL = process.env.OPENAI_MODEL || 'gpt-4o-mini';
+const MODEL = process.env.GEMINI_MODEL || 'gemini-2.0-flash';
 const REQUEST_TIMEOUT_MS = 30000;
 const MAX_MESSAGES = 16;
 const MAX_CHAR_PER_MESSAGE = 2000;
@@ -84,45 +83,43 @@ Behavior Guidelines:
 - If asked something you don't know about Manoj (e.g., unverified client names, past employers, or unpublished details), admit honestly that you don't have that information and offer to connect them via WhatsApp (6360550871) or email (manojsmalavalli@gmail.com).
 - Note: You remember the active chat session, not permanent memory across browser reloads.`;
 
-function getOpenAIClient() {
-  const apiKey = process.env.OPENAI_API_KEY?.trim();
-  if (!apiKey || apiKey === 'your_openai_api_key_here') {
+function getGeminiApiKey() {
+  const apiKey = process.env.GEMINI_API_KEY?.trim();
+  if (!apiKey || apiKey === 'your_gemini_api_key_here') {
     return null;
   }
-  return new OpenAI({ apiKey });
+  return apiKey;
 }
 
-function mapOpenAIError(err) {
-  const status = Number(err?.status) || 500;
-  const code = err?.code || err?.error?.code || '';
-
-  if (status === 401 || code === 'invalid_api_key') {
-    return { status: 401, message: 'Server OpenAI API key is invalid or unauthorized.' };
+function mapGeminiError(status, rawMessage) {
+  const msg = rawMessage || '';
+  if (status === 400 && msg.toLowerCase().includes('api key')) {
+    return { status: 401, message: 'Server Gemini API key is invalid.' };
   }
-  if (code === 'insufficient_quota') {
-    return { status: 402, message: 'OpenAI API quota exceeded. Please check billing and usage limits.' };
+  if (status === 401 || status === 403) {
+    return { status: 401, message: 'Server Gemini API key is unauthorized or restricted.' };
   }
   if (status === 429) {
-    return { status: 429, message: 'OpenAI rate limit reached. Please wait a moment and try again.' };
+    return { status: 429, message: 'Gemini rate limit or quota exceeded. Please wait a moment and try again.' };
   }
-  if (status === 404 || code === 'model_not_found') {
-    return { status: 404, message: `Configured OpenAI model "${MODEL}" is not available for this account.` };
+  if (status === 404) {
+    return { status: 404, message: `Configured Gemini model "${MODEL}" was not found for this API key.` };
   }
-  if (err?.name === 'AbortError' || status === 504) {
-    return { status: 504, message: 'The AI request timed out. Please try again.' };
+  if (status === 504) {
+    return { status: 504, message: 'The Gemini AI request timed out. Please try again.' };
   }
   return {
     status: status >= 400 && status < 600 ? status : 500,
-    message: err?.message || 'Unexpected server error while contacting OpenAI.',
+    message: msg || 'Unexpected server error while contacting Gemini.',
   };
 }
 
 app.get('/api/health', (_req, res) => {
-  const client = getOpenAIClient();
   res.json({
     ok: true,
+    provider: 'gemini',
     model: MODEL,
-    configured: Boolean(client),
+    configured: Boolean(getGeminiApiKey()),
   });
 });
 
@@ -134,10 +131,10 @@ app.post('/api/chat', async (req, res) => {
     });
   }
 
-  const client = getOpenAIClient();
-  if (!client) {
+  const apiKey = getGeminiApiKey();
+  if (!apiKey) {
     return res.status(503).json({
-      error: 'OPENAI_API_KEY is not configured on the backend server. Add it to .env.local and restart the server.',
+      error: 'GEMINI_API_KEY is not configured on the backend server. Add it to .env.local and restart the server.',
     });
   }
 
@@ -156,8 +153,8 @@ app.post('/api/chat', async (req, res) => {
         m.content.trim().length > 0
     )
     .map((m) => ({
-      role: m.role,
-      content: m.content.trim().slice(0, MAX_CHAR_PER_MESSAGE),
+      role: m.role === 'assistant' ? 'model' : 'user',
+      parts: [{ text: m.content.trim().slice(0, MAX_CHAR_PER_MESSAGE) }],
     }));
 
   if (sanitized.length === 0 || sanitized[sanitized.length - 1].role !== 'user') {
@@ -172,33 +169,92 @@ app.post('/api/chat', async (req, res) => {
     abortController.abort();
   });
 
-  res.setHeader('Content-Type', 'text/event-stream; charset=utf-8');
-  res.setHeader('Cache-Control', 'no-cache, no-transform');
-  res.setHeader('Connection', 'keep-alive');
-  res.flushHeaders?.();
-
-  const sendEvent = (payload) => {
-    if (!res.writableEnded) {
-      res.write(`data: ${JSON.stringify(payload)}\n\n`);
-    }
-  };
-
   try {
-    const stream = await client.responses.create(
-      {
-        model: MODEL,
-        instructions: PORTFOLIO_INSTRUCTIONS,
-        input: sanitized,
-        stream: true,
-      },
-      { signal: abortController.signal }
-    );
+    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(
+      MODEL
+    )}:streamGenerateContent?alt=sse&key=${encodeURIComponent(apiKey)}`;
 
-    for await (const event of stream) {
-      if (event.type === 'response.output_text.delta' && typeof event.delta === 'string') {
-        sendEvent({ type: 'delta', text: event.delta });
-      } else if (event.type === 'error') {
-        throw new Error(event.error?.message || 'OpenAI streaming error');
+    const upstream = await fetch(endpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        systemInstruction: {
+          parts: [{ text: PORTFOLIO_INSTRUCTIONS }],
+        },
+        contents: sanitized,
+        generationConfig: {
+          temperature: 0.7,
+          maxOutputTokens: 1024,
+        },
+      }),
+      signal: abortController.signal,
+    });
+
+    if (!upstream.ok) {
+      let errText = '';
+      try {
+        const errJson = await upstream.json();
+        errText = errJson?.error?.message || '';
+      } catch {
+        errText = await upstream.text().catch(() => '');
+      }
+      const mapped = mapGeminiError(upstream.status, errText);
+      clearTimeout(timeout);
+      return res.status(mapped.status).json({ error: mapped.message });
+    }
+
+    if (!upstream.body) {
+      clearTimeout(timeout);
+      return res.status(502).json({ error: 'Upstream Gemini stream body is missing.' });
+    }
+
+    res.setHeader('Content-Type', 'text/event-stream; charset=utf-8');
+    res.setHeader('Cache-Control', 'no-cache, no-transform');
+    res.setHeader('Connection', 'keep-alive');
+    res.flushHeaders?.();
+
+    const sendEvent = (payload) => {
+      if (!res.writableEnded) {
+        res.write(`data: ${JSON.stringify(payload)}\n\n`);
+      }
+    };
+
+    const reader = upstream.body.getReader();
+    const decoder = new TextDecoder();
+    let buffer = '';
+
+    while (true) {
+      const { value, done } = await reader.read();
+      if (done) break;
+
+      buffer += decoder.decode(value, { stream: true });
+      const lines = buffer.split('\n');
+      buffer = lines.pop() ?? '';
+
+      for (const line of lines) {
+        const trimmed = line.trim();
+        if (!trimmed.startsWith('data:')) continue;
+        const jsonStr = trimmed.slice(5).trim();
+        if (!jsonStr || jsonStr === '[DONE]') continue;
+
+        try {
+          const parsed = JSON.parse(jsonStr);
+          if (parsed?.error?.message) {
+            throw new Error(parsed.error.message);
+          }
+          const parts = parsed?.candidates?.[0]?.content?.parts;
+          if (Array.isArray(parts)) {
+            for (const part of parts) {
+              if (typeof part?.text === 'string' && part.text.length > 0) {
+                sendEvent({ type: 'delta', text: part.text });
+              }
+            }
+          }
+        } catch (parseErr) {
+          if (parseErr instanceof Error && parseErr.message && !parseErr.message.includes('JSON')) {
+            throw parseErr;
+          }
+        }
       }
     }
 
@@ -210,16 +266,16 @@ app.post('/api/chat', async (req, res) => {
     if (abortController.signal.aborted && res.writableEnded) {
       return;
     }
-    const mapped = mapOpenAIError(err);
+    const status = err?.name === 'AbortError' ? 504 : 500;
+    const mapped = mapGeminiError(status, err instanceof Error ? err.message : '');
     if (!res.headersSent) {
       return res.status(mapped.status).json({ error: mapped.message });
     }
-    sendEvent({ type: 'error', status: mapped.status, message: mapped.message });
+    res.write(`data: ${JSON.stringify({ type: 'error', status: mapped.status, message: mapped.message })}\n\n`);
     res.end();
   }
 });
 
 app.listen(PORT, () => {
-  const configured = Boolean(getOpenAIClient());
-  console.log(`[Luma AI Backend] Listening on http://localhost:${PORT} (model=${MODEL}, apiKeyConfigured=${configured})`);
+  console.log(`[Luma Gemini Backend] Listening on http://localhost:${PORT} (model=${MODEL}, apiKeyConfigured=${Boolean(getGeminiApiKey())})`);
 });

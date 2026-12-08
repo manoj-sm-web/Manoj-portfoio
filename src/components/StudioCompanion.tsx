@@ -253,12 +253,12 @@ export function StudioCompanion({ activeProject }: StudioCompanionProps) {
                       Luma
                     </span>
                     <span className="rounded-full border border-[#1E5E44]/20 bg-[#1E5E44]/10 px-2 py-0.5 font-mono text-[9px] font-medium text-[#1E5E44]">
-                      OpenAI Live
+                      Gemini Live
                     </span>
                   </div>
                   <div className="font-mono text-[10px] text-[#6E6B64]">
                     {streamingStatus === 'connecting'
-                      ? 'Connecting to OpenAI...'
+                      ? 'Connecting to Gemini...'
                       : streamingStatus === 'streaming'
                         ? 'Streaming response...'
                         : 'Manoj S M • Studio AI'}
