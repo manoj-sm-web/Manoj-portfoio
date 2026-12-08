@@ -27,7 +27,7 @@ Copy-Item .env.example .env.local
 Edit `.env.local`:
 ```env
 GEMINI_API_KEY=your-real-gemini-api-key
-GEMINI_MODEL=gemini-2.0-flash
+GEMINI_MODEL=gemini-2.5-flash
 PORT=8787
 CORS_ORIGIN=http://localhost:5173,http://localhost:5176,https://manoj-sm-web.github.io
 ```
