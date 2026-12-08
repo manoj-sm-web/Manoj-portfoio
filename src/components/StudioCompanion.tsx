@@ -476,7 +476,7 @@ export function StudioCompanion({ activeProject }: StudioCompanionProps) {
         )}
       </AnimatePresence>
 
-      {/* True 3D Three.js Spherical Companion Button */}
+      {/* Pure-White 3D Three.js Spherical Companion Button */}
       <motion.button
         type="button"
         onClick={handleOpenToggle}
@@ -488,15 +488,16 @@ export function StudioCompanion({ activeProject }: StudioCompanionProps) {
           setIsHovered(false);
           if (!isStreaming) setMood('happy');
         }}
-        whileHover={shouldReduceMotion ? undefined : { scale: 1.06 }}
+        whileHover={shouldReduceMotion ? undefined : { scale: 1.05 }}
         whileTap={shouldReduceMotion ? undefined : { scale: 0.94 }}
         aria-label={isOpen ? 'Minimize Luma 3D AI companion' : 'Open Luma 3D AI companion'}
-        className="relative flex h-[88px] w-[88px] items-center justify-center rounded-full focus:outline-none"
+        className="relative flex h-[92px] w-[92px] items-center justify-center rounded-full focus:outline-none"
       >
-        <div className="pointer-events-none absolute inset-2 rounded-full bg-[#8C6D46]/15 blur-xl" />
+        <div className="pointer-events-none absolute inset-2 rounded-full bg-white/75 blur-xl" />
         <Luma3DOrb
-          size={88}
+          size={92}
           mood={mood}
+          isHovered={isHovered}
           burstTrigger={burstTrigger}
           interactive={true}
         />
